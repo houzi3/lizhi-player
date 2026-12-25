@@ -150,8 +150,8 @@ private fun LibraryPane(
     val albums = remember(all) { all.distinctBy { it.album } }
     val first = remember(all) { all.firstOrNull { it.uri != null } }
     var tab by rememberSaveable { mutableStateOf("歌本") }
-    val atTop by remember { derivedStateOf { homeState.firstVisibleItemIndex == 0 &&
-        homeState.firstVisibleItemScrollOffset < 20 } }
+    val top = WindowInsets.systemBars.union(WindowInsets.displayCutout).asPaddingValues().calculateTopPadding()
+    val atTop by remember { derivedStateOf { !homeState.canScrollBackward } }
 
     val searching = page.shelf == Shelf.Search
     val library = if (searching) LibraryPage(Shelf.Home) else page
@@ -187,11 +187,11 @@ private fun LibraryPane(
                                     else -> all
                                 }
                             }
-                            if (atTop) PostcardSky(Modifier.windowInsetsTopHeight(WindowInsets.statusBars))
-                            LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), state = homeState,
+                            LazyColumn(Modifier.fillMaxSize(), state = homeState,
                                 contentPadding = PaddingValues(bottom = 20.dp)) {
                                 item(key = "postcards") {
-                                    Postcards(postcards, active && atTop && !model.showSource && !homeState.isScrollInProgress,
+                                    Postcards(postcards, top,
+                                        visible = active && atTop && !model.showSource && !homeState.isScrollInProgress,
                                         search = { open(Shelf.Search) }, source = { model.manage() })
                                 }
                                 item(key = "records") {
@@ -206,7 +206,7 @@ private fun LibraryPane(
                                             Symbol(Mark.Forward, 22.dp, Ink)
                                         }
                                     }
-                                    LazyRow(state = carousel, contentPadding = PaddingValues(20.dp, 9.dp, 22.dp, 12.dp),
+                                    LazyRow(state = carousel, contentPadding = PaddingValues(20.dp, 9.dp, 22.dp, 9.dp),
                                         horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                         itemsIndexed(albums, key = { _, it -> it.album }) { i, item ->
                                             val angle = when (i % 4) { 0 -> -3.2f; 1 -> 2.3f; 2 -> -1.8f; else -> 3.4f }
@@ -217,8 +217,8 @@ private fun LibraryPane(
                                     }
                                 }
                                 stickyHeader(key = "tabs") {
-                                    Row(Modifier.fillMaxWidth().printed().padding(start = 9.dp, end = 13.dp)
-                                        .height(57.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    Row(Modifier.fillMaxWidth().printed().padding(start = 9.dp, end = 13.dp, top = top)
+                                        .height(49.dp), verticalAlignment = Alignment.CenterVertically) {
                                         listOf("歌本", "喜欢", "听过").forEach { name ->
                                             SongTab(name, tab == name, compact) {
                                                 tab = name
@@ -232,7 +232,7 @@ private fun LibraryPane(
                                 if (list.isEmpty()) item(key = "empty") {
                                     Box(Modifier.animateItem()) {
                                         Empty(when (tab) {
-                                            "喜欢" -> "点一下歌名旁的信封，把喜欢的歌收在这里"
+                                            "喜欢" -> "点一下歌名旁的爱心，把喜欢的歌收在这里"
                                             "听过" -> "听过的歌，会按时间留在这里"
                                             else -> "正在翻阅曲库…"
                                         })
@@ -240,6 +240,7 @@ private fun LibraryPane(
                                 }
                                 songs(list, model)
                             }
+                            PostcardStatusBar(postcards, homeState, top, active)
                         }
                     }
                 }
@@ -442,7 +443,7 @@ private fun LazyListScope.songs(tracks: List<Track>, model: MusicModel, numbered
                 }
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(song.title, Modifier.widthIn(max = titleWidth),
-                        fontSize = 17.sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                        fontWeight = SongTitleWeight, fontSize = 17.sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
                         color = if (active) Red else if (missing) Muted else Ink)
                     if (!numbered) {
                         Stitches(Modifier.weight(1f).height(10.dp).padding(horizontal = 8.dp))

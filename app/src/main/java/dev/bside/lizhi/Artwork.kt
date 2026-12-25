@@ -19,9 +19,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.FontSynthesis
 import androidx.compose.ui.unit.Dp
@@ -34,7 +36,17 @@ val Ink = Color(0xFF231F1C)
 val Muted = Color(0xFF756E64)
 val Line = Color(0xFFDBD0BD)
 val Red = Color(0xFFB7341B)
-private val SongTi = FontFamily(Font(R.font.serif, weight = FontWeight.Medium))
+// Select real outlines from a single font, including for titles outside the catalog.
+@OptIn(ExperimentalTextApi::class)
+private fun songTi(weight: FontWeight) = Font(
+    R.font.serif, weight = weight,
+    variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight))
+)
+
+private val SongTi = FontFamily(
+    songTi(FontWeight.Normal), songTi(FontWeight.Medium), songTi(FontWeight.Bold)
+)
+internal val SongTitleWeight = FontWeight.Bold
 val BrushFont = FontFamily(Font(R.font.brush))
 
 // Keep Material's type scale, but use one full face for body text, fields and controls.

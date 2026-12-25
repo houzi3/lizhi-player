@@ -1,12 +1,14 @@
 package dev.bside.lizhi
 
 import android.view.accessibility.AccessibilityManager
+import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
@@ -30,6 +32,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
@@ -52,37 +55,54 @@ private val prints = listOf(
     Print(R.drawable.snow, "雪落鸡鸣寺，墙头的红梅")
 )
 
-// Only the top sixth of the bridge print is blank sky. Enlarge that strip as
-// needed so tall insets and narrow windows never reveal a second rising sun.
-private val skyCrop = object : ContentScale {
+@Composable
+private fun NightStatusBar() {
+    val window = LocalActivity.current?.window ?: return
+    DisposableEffect(window) {
+        val bars = WindowCompat.getInsetsController(window, window.decorView)
+        bars.isAppearanceLightStatusBars = false
+        onDispose { bars.isAppearanceLightStatusBars = true }
+    }
+}
+
+// Keep the gradient under the clock as the artwork scrolls. Bring back paper
+// only when the torn bottom edge of the print approaches the system icons.
+@Composable
+internal fun PostcardStatusBar(state: PagerState, list: LazyListState, top: Dp, active: Boolean) {
+    if (top <= 0.dp) return
+    val density = LocalDensity.current
+    val paper by remember(list, top, density) {
+        val edge = with(density) { (top + 15.dp).toPx() }
+        val fade = with(density) { 36.dp.toPx() }
+        derivedStateOf {
+            val first = list.layoutInfo.visibleItemsInfo.firstOrNull()
+            if (first == null || first.index != 0) 1f
+            else ((edge + fade - first.offset - first.size) / fade).coerceIn(0f, 1f)
+        }
+    }
+    val night = prints[(state.currentPage - 1).mod(prints.size)].night
+    if (active && night && paper < .5f) NightStatusBar()
+    Spacer(Modifier.fillMaxWidth().height(top + 18.dp).drawWithCache {
+        val tint = if (night) Color(0xFF122B45) else Color(0xFFFFE9CB)
+        val wash = Brush.verticalGradient(
+            0f to tint.copy(.85f), top.toPx() / size.height * .8f to tint.copy(.73f),
+            1f to tint.copy(0f)
+        )
+        val sheet = Brush.verticalGradient(
+            listOf(Paper, Paper.copy(0f)), startY = top.toPx(), endY = (top + 9.dp).toPx()
+        )
+        onDrawBehind {
+            if (paper < 1f) drawRect(wash, alpha = 1f - paper)
+            if (paper > 0f) drawRect(sheet, alpha = paper)
+        }
+    })
+}
+
+// The top 68 rows of the Shanyin print end abruptly at the tree canopy.
+// Frame from the road up so the bicycle stays in view.
+private val shanyinCrop = object : ContentScale {
     override fun computeScaleFactor(srcSize: Size, dstSize: Size) =
-        ContentScale.Crop.computeScaleFactor(Size(srcSize.width, srcSize.height / 6f), dstSize)
-}
-
-@Composable
-fun PostcardSky(modifier: Modifier) {
-    Image(painterResource(R.drawable.river), null, modifier.fillMaxWidth(),
-        contentScale = skyCrop, alignment = Alignment.TopCenter)
-}
-
-// Fade the same paper as the status bar into the top edge of each print.
-// The night scene extends under the controls so there is no stripe above it.
-@Composable
-private fun Picture(print: Print, height: Dp) {
-    Image(painterResource(print.image), null,
-        Modifier.fillMaxWidth().height(height + 22.dp).padding(top = if (print.night) 0.dp else 22.dp),
-        contentScale = if (print.night) ContentScale.Crop else ContentScale.FillBounds)
-    PostcardSky(Modifier.height(if (print.night) 16.dp else 48.dp)
-        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-        .drawWithCache {
-            val mask = Brush.verticalGradient(
-                (if (print.night) 0f else .48f) to Color.Black, 1f to Color.Transparent
-            )
-            onDrawWithContent {
-                drawContent()
-                drawRect(mask, blendMode = BlendMode.DstIn)
-            }
-        })
+        ContentScale.Crop.computeScaleFactor(Size(srcSize.width, srcSize.height * .89f), dstSize)
 }
 
 // One extra sheet at each end lets both directions wrap in a single swipe.
@@ -90,7 +110,7 @@ private fun Picture(print: Print, height: Dp) {
 fun rememberPostcards() = rememberPagerState(initialPage = 1) { prints.size + 2 }
 
 @Composable
-fun Postcards(state: PagerState, visible: Boolean, search: () -> Unit, source: () -> Unit) {
+fun Postcards(state: PagerState, top: Dp, visible: Boolean, search: () -> Unit, source: () -> Unit) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val accessibility = LocalContext.current.getSystemService(AccessibilityManager::class.java)
     var pressed by remember { mutableStateOf(false) }
@@ -134,14 +154,21 @@ fun Postcards(state: PagerState, visible: Boolean, search: () -> Unit, source: (
             Box(Modifier.fillMaxWidth().clearAndSetSemantics {
                 contentDescription = "${print.scene}，第 ${index + 1} 张，共 ${prints.size} 张"
             }) {
-                Picture(print, width * .435f)
+                Image(painterResource(print.image), null,
+                    Modifier.fillMaxWidth().height(width * .435f + top),
+                    contentScale = if (print.image == R.drawable.shanyin) shanyinCrop else ContentScale.Crop,
+                    alignment = when (print.image) {
+                        R.drawable.rehe -> Alignment.CenterEnd
+                        R.drawable.shanyin -> Alignment.BottomCenter
+                        else -> Alignment.Center
+                    })
                 val title = print.title ?: return@Box
-                Row(Modifier.padding(start = 19.dp, top = width * .047f)
+                Row(Modifier.padding(start = 19.dp, top = top + width * .047f)
                     .height(width * .17f), verticalAlignment = Alignment.CenterVertically) {
                     val lettering = width * when (title.length) {
                         2 -> .149f
                         4 -> .111f
-                        else -> .079f
+                        else -> .073f
                     }
                     Text(title, fontFamily = BrushFont, color = Ink, maxLines = 1,
                         fontSize = with(LocalDensity.current) { lettering.toSp() },
@@ -154,7 +181,7 @@ fun Postcards(state: PagerState, visible: Boolean, search: () -> Unit, source: (
         Deckle(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(bottom = 10.dp).height(10.dp), Paper)
         Stops(state, Modifier.align(Alignment.BottomCenter))
         val pageWidth = maxWidth
-        Row(Modifier.align(Alignment.TopEnd).padding(top = 2.dp, end = 7.dp)) {
+        Row(Modifier.align(Alignment.TopEnd).padding(top = top + 2.dp, end = 7.dp)) {
             PrintAction(state, 1f - 79.dp / pageWidth, Mark.Search, "搜索", 24.dp, search)
             PrintAction(state, 1f - 31.dp / pageWidth, Mark.Source, "音源设置", 27.dp, source)
         }
@@ -174,7 +201,7 @@ private fun PrintAction(
     }
     Box(Modifier.size(48.dp).drawWithCache {
         val tint = if (night) Color(0xFF162D42) else Color(0xFFFFE9CB)
-        val wash = Brush.radialGradient(listOf(tint.copy(.46f), tint.copy(0f)), radius = 29.dp.toPx())
+        val wash = Brush.radialGradient(listOf(tint.copy(.78f), tint.copy(0f)), radius = 29.dp.toPx())
         onDrawBehind { drawCircle(wash, 29.dp.toPx()) }
     }, contentAlignment = Alignment.Center) {
         Action(mark, label, size, if (night) Paper else Ink, onClick = onClick)

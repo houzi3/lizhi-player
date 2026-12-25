@@ -62,4 +62,4 @@ python3 tools/subset_fonts.py 'NotoSerifSC[wght].ttf' MaShanZheng-Regular.ttf
 ./gradlew :app:testDebugUnitTest
 ```
 
-宋体固定为 500 字重，保留全部字符。手写字体只用于固定题字、印章和装饰。
+宋体保留完整字符集和可变字重。歌词用 400，正文和控件用 500，歌名用 700。跟唱时只改变颜色，保持每行歌词的字号和字重一致。手写字体只用于固定题字、印章和装饰。

@@ -86,6 +86,7 @@ fun MiniPlayer(model: MusicModel, item: Track?, all: List<Track>, expand: () -> 
                 transitionSpec = { trackChange() }, contentAlignment = Alignment.CenterStart) { song ->
                 Column {
                     Text(song?.title ?: "连接音源", fontSize = 17.sp, color = Paper,
+                        fontWeight = if (song == null) null else SongTitleWeight,
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(song?.let { "李志  ·  ${it.album}" } ?: "GitHub 目录 · 本地歌曲 · API", color = Line,
                         fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -207,7 +208,7 @@ fun PlayerPage(model: MusicModel, track: Track, byId: Map<String, Track>, close:
                     AnimatedContent(track, Modifier.weight(1f), contentKey = { it.id }, label = "player title",
                         transitionSpec = { trackChange() }, contentAlignment = Alignment.CenterStart) { song ->
                         Column {
-                            Text(song.title, fontSize = 28.sp,
+                            Text(song.title, fontSize = 28.sp, fontWeight = SongTitleWeight,
                                 maxLines = 2, lineHeight = 32.sp, overflow = TextOverflow.Ellipsis)
                             Spacer(Modifier.height(6.dp))
                             Text("李志  ·  ${song.album}", color = Muted, fontSize = 15.sp,
@@ -269,6 +270,7 @@ fun PlayerPage(model: MusicModel, track: Track, byId: Map<String, Track>, close:
                     }.height(58.dp), verticalAlignment = Alignment.CenterVertically) {
                         Cover(song.album, Modifier.size(38.dp))
                         Text(song.title, Modifier.weight(1f).padding(horizontal = 12.dp), fontSize = 17.sp,
+                            fontWeight = SongTitleWeight,
                             color = if (id == track.id) Red else Ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         if (id == track.id) Symbol(Mark.Wave, 17.dp, Red)
                     }

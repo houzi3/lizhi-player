@@ -1,0 +1,35 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="1254" android:viewportHeight="1254">
+    <!-- Short hair, open crown -->
+    <path android:fillColor="@color/portrait_ink"
+        android:pathData="M459,380 Q409,293 444,212 L446,244 Q454,171 532,112 L517,142 Q561,93 631,85 L611,69 L653,79 L648,56 L677,74 L700,53 L697,76 L732,68 L718,83 Q817,105 860,192 L836,174 Q882,238 875,330 L863,386 Q849,353 848,316 Q846,214 767,147 L783,149 Q745,117 688,108 L695,120 L657,104 L635,114 L638,104 Q574,113 516,182 L516,165 Q473,227 469,290 L478,272 Q467,308 474,375 Z
+            M535,365 Q574,384 598,426 L592,405 L621,453 L634,445 L635,464 L676,442 L651,477 L697,458 Q665,490 605,495 L601,478 L584,482 Q569,419 535,365 Z
+            M711,475 Q753,453 768,433 L764,447 L820,413 Q790,462 739,476 L748,463 Z"/>
+    <!-- Ears, glasses and nape -->
+    <path android:strokeColor="@color/portrait_ink" android:strokeWidth="30"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M558,415 C548,362 501,336 483,369 C468,401 502,480 532,488
+            M490,393 L423,432 L449,480 L485,471
+            M480,461 Q495,539 555,580 M563,536 Q551,598 462,635
+            M861,351 Q910,333 877,426 Q863,470 837,479 M844,415 Q816,548 908,619"/>
+    <!-- Shirt and neckline -->
+    <path android:fillColor="@color/portrait_ink"
+        android:pathData="M427,645 Q465,586 573,603 Q815,646 906,597 Q936,602 966,633 C1000,667 1042,678 1112,701 C1197,735 1209,805 1229,931 Q1240,1012 1191,1123 Q1211,963 1170,846 C1146,773 1137,765 1052,730 C981,706 946,682 902,641 Q817,684 588,642 Q491,623 444,669 Z
+            M558,667 Q781,712 906,667 C866,736 654,728 558,667 Z
+            M378,698 C262,742 184,773 159,845 L104,993 L111,941 L43,1117 L62,987 C117,776 139,733 349,666 Z
+            M199,838 Q176,976 207,999 L295,913 Q200,1067 164,1214 Q146,1111 181,1046 Q135,991 199,838 Z
+            M1101,814 Q1131,899 1076,1039 L1159,938 Q1113,1057 1025,1191 Q1018,1115 1037,1059 Q1097,913 1101,814 Z"/>
+    <!-- Guitar strap -->
+    <path android:fillColor="@color/portrait_ink"
+        android:pathData="M776,1179 Q472,825 308,691 Q370,651 446,632 C522,636 770,913 938,1237 C748,1002 564,737 445,670 Q406,673 374,693 C538,828 716,1052 776,1179 Z"/>
+    <!-- Guitar neck -->
+    <path android:strokeColor="@color/portrait_ink" android:strokeWidth="32"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M250,724 L172,572 L133,563 L52,411 L143,370 L230,526 L218,562 L300,701
+            M63,452 L38,466 M96,507 L66,521 M126,558 L94,575
+            M166,419 L204,398 M198,471 L236,450 M225,522 L264,502"/>
+    <!-- Tuning pegs -->
+    <path android:fillColor="@color/portrait_ink"
+        android:pathData="M15,466 a23,23 0,1 0,46,0 a23,23 0,1 0,-46,0 Z M43,521 a23,23 0,1 0,46,0 a23,23 0,1 0,-46,0 Z M71,575 a23,23 0,1 0,46,0 a23,23 0,1 0,-46,0 Z M181,398 a23,23 0,1 0,46,0 a23,23 0,1 0,-46,0 Z M213,450 a23,23 0,1 0,46,0 a23,23 0,1 0,-46,0 Z M241,502 a23,23 0,1 0,46,0 a23,23 0,1 0,-46,0 Z"/>
+</vector>

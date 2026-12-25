@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">南京李志</string>
+    <color name="portrait_red">#910A09</color>
+    <color name="portrait_ink">#FFF4E7</color>
+    <color name="red">#C33F25</color>
+    <style name="Theme.BSide" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FAF7F0</item>
+        <item name="android:colorAccent">@color/red</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>

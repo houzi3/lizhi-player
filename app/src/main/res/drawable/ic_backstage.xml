@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <!-- Cropped hair, nape and shoulders, with the shirt left transparent. -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M8.3,7.6 C7.7,4.1 10,1.3 13.1,1.5 L12.8,0.9 L15,1.7 L15.1,1.2 C18.2,2.4 19.3,5.3 18.4,8.5 L17.3,10.6 Q17.1,11.9 18.2,12.4 L20.6,13.6 Q22.9,14.8 23.1,18.1 L23.5,22.4 L21.6,22.4 L21.1,18.2 Q20.9,16 19.4,15.2 L17,14 Q13.4,15.3 9.4,13.8 L6.6,15 Q4.4,15.9 3.9,18.3 L3,22.4 H1.1 L2,17.8 Q2.7,14.5 5.8,13.3 L9,12 Q10.5,11.4 9.6,10 L8.3,7.6 Z
+                          M10.3,7.1 Q10.3,8.1 11.4,9.8 Q12.1,11 11.3,12.5 Q13.6,13.1 15.9,12.6 Q15.1,11 15.9,9 L12.1,9.5 L11.2,7.6 Q10.7,6.9 10.3,7.1 Z"
+        android:fillType="evenOdd"/>
+    <!-- Strap and the angled headstock of the guitar. -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M6.4,14.7 L9,13.4 Q13.6,17.1 17.3,22.4 H14.3 Q10.8,17.9 6.4,14.7 Z
+                          M5.4,14.7 L3.5,10.6 L2.3,10.3 L0.8,6.2 L4.1,4.8 L5.9,8.9 L5.4,10 L7.2,13.9 Z"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="1.35"
+        android:strokeLineCap="round"
+        android:pathData="M1,8.1 L5.4,6.3 M1.9,10.1 L6.1,8.3"/>
+</vector>

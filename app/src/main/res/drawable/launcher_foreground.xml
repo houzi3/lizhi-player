@@ -1,0 +1,4 @@
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/lizhi_back"
+    android:insetLeft="19%" android:insetTop="20.5%"
+    android:insetRight="19%" android:insetBottom="17.5%"/>

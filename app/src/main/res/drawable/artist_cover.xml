@@ -1,0 +1,6 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/portrait_red"/>
+    <item>
+        <inset android:drawable="@drawable/lizhi_back" android:inset="5%"/>
+    </item>
+</layer-list>

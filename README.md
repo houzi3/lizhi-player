@@ -3,8 +3,8 @@
 <p align="center">一台听李志的 Android 唱机</p>
 
 <p align="center">
-  <a href="https://github.com/houzi3/NanjingLizhi/releases/latest">下载 APK</a> ·
-  <a href="https://github.com/houzi3/NanjingLizhi/releases/download/v1.3.5/NanjingLizhi-preview.mp4">看 22 秒演示</a> ·
+  <a href="https://github.com/houzi3/lizhi-player/releases/latest">下载 APK</a> ·
+  <a href="https://github.com/houzi3/lizhi-player/releases/download/v1.3.5/NanjingLizhi-preview.mp4">看 22 秒演示</a> ·
   <a href="docs/guide.md">接入自己的曲库</a>
 </p>
 
@@ -20,7 +20,7 @@
 
 ## 从第一首歌开始
 
-到 [Releases](https://github.com/houzi3/NanjingLizhi/releases) 下载以 `.apk` 结尾的文件。安装后打开歌本，可以按歌名、专辑搜索，也可以点首页右上角的收音机，选择本地文件夹或连接自己的音乐库。
+到 [Releases](https://github.com/houzi3/lizhi-player/releases) 下载以 `.apk` 结尾的文件。安装后打开歌本，可以按歌名、专辑搜索，也可以点首页右上角的收音机，选择本地文件夹或连接自己的音乐库。
 
 | 想做什么 | 在哪里操作 |
 | --- | --- |
